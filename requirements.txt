@@ -1,0 +1,24 @@
+# Local runs of workshop.ipynb (Colab installs what it needs in the first cell).
+# Tested on Python 3.13, matching Google Colab's default runtime (Nov 2026).
+# "~=X.Y" allows bug-fix/minor updates but not the next major version.
+
+# Embeddings (runs locally on CPU; pulls in torch + transformers)
+sentence-transformers~=6.3
+
+# Reading PDFs with page numbers
+pypdf~=7.2
+
+# Maths, plots and PCA
+numpy~=2.5
+matplotlib~=3.11
+scikit-learn~=1.9
+
+# Optional "production" vector database
+chromadb~=1.5
+
+# Generation: Gemini (primary) and Groq via its OpenAI-compatible API (fallback)
+google-genai~=3.6
+openai~=3.60
+
+# Running the notebook locally
+jupyter~=1.1
