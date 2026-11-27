@@ -139,6 +139,7 @@ pip install -r requirements-dev.txt        # or: uv pip install -r requirements-
 python scripts/make_sample_pdf.py          # rebuild the sample PDF (output is byte-identical)
 python scripts/check_notebook.py           # run every cell and every solution, with a mocked LLM
 python scripts/check_notebook.py --live    # the same with real API calls (needs a key; uses free quota)
+python scripts/check_notebook.py --rocket  # only the 🚀 path, then check ask() answers with citations
 ```
 
 `check_notebook.py` runs in a temporary folder, so it never leaves files in the repo. It exits with an error and names the failing cell if anything breaks.
