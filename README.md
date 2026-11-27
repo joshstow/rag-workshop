@@ -4,9 +4,7 @@ A 90-minute, hands-on workshop for university students. You'll learn how **retri
 
 Everything runs on free tools: no credit card, no paid API.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/<your-username>/rag-workshop/blob/main/workshop.ipynb)
-
-> **Maintainers: replace `<your-username>` before the session.** It appears in the badge above and in `REPO_URL` in the notebook (section 4), which Colab uses to download the sample notes.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/joshstow/rag-workshop/blob/main/workshop.ipynb)
 
 ## What's in the notebook
 
@@ -38,7 +36,7 @@ You'll need Python 3.13 (the version Colab uses; it's what the notebook is teste
 ### With pip
 
 ```bash
-git clone https://github.com/<your-username>/rag-workshop.git
+git clone https://github.com/joshstow/rag-workshop.git
 cd rag-workshop
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
@@ -51,7 +49,7 @@ jupyter notebook workshop.ipynb
 If you have [uv](https://docs.astral.sh/uv/), it can also download the right Python version for you:
 
 ```bash
-git clone https://github.com/<your-username>/rag-workshop.git
+git clone https://github.com/joshstow/rag-workshop.git
 cd rag-workshop
 uv venv --python 3.13
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
@@ -145,4 +143,4 @@ python scripts/check_notebook.py --live    # the same with real API calls (needs
 
 `check_notebook.py` runs in a temporary folder, so it never leaves files in the repo. It exits with an error and names the failing cell if anything breaks.
 
-Before each session: replace `<your-username>` (see the top of this file), open the notebook from the badge on Colab, and run it top to bottom with a real key.
+Before each session: open the notebook from the badge on Colab and run it top to bottom with a real key.
