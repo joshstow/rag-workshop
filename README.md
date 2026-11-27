@@ -10,12 +10,12 @@ Everything runs on free tools: no credit card, no paid API.
 
 | Section | What you do |
 |---|---|
-| 1. Why RAG | See why chatbots struggle with *your* course, and how RAG fixes it |
+| 1. Why RAG? | See why chatbots struggle with *your* course, and how RAG (Retrieve, Augment, Generate) fixes it |
 | 2. Setup | Choose a provider (Gemini or Groq), load your API key, send a first prompt |
 | 3. Fundamentals | Tokens, vectors, relationships (a 2D map of meaning), embeddings, cosine similarity |
-| 4. Load & chunk notes | Read PDFs (with page numbers), text, Markdown and Notion exports; split them into chunks |
-| 5. Retrieval | Build a search index with NumPy, then (optionally) the same thing in ChromaDB |
-| 6. Generation | A prompt that answers only from your notes with `[file, p.N]` citations, plus `explain()`, `quiz_me()` and `summarise()` |
+| 4. Load & chunk your notes | Read PDFs (with page numbers), text, Markdown and Notion exports; split them into chunks |
+| 5. Retrieve | Build a search index with NumPy and find the chunks that match a question; optionally the same in ChromaDB |
+| 6. Augment + Generate | Paste the chunks into a prompt that answers only from your notes with `[file, p.N]` citations, plus `explain()`, `quiz_me()` and `summarise()` |
 | 7. Wrap-up | Limits, ideas for extensions, and measuring how good your search is |
 
 Follow the **🚀** cells first: they're the path to a working assistant, about 60 minutes of hands-on work. **✏️ Your turn** cells are quick exercises with hidden solutions, so you can catch up if you fall behind; **⭐ Go further** cells are extras for fast finishers or for later.
