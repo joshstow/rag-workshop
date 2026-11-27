@@ -23,7 +23,7 @@ Follow the **🚀** cells first: they're the path to a working assistant, about 
 ## Quick start on Google Colab (recommended)
 
 1. Get a free Gemini API key (see [Getting API keys](#getting-api-keys)).
-2. Click the **Open in Colab** badge above.
+2. Click the **Open in Colab** badge above, then **File → Save a copy in Drive** (otherwise your changes aren't kept).
 3. In Colab, click the **key icon** (Secrets) in the left sidebar, add a secret named exactly **`GEMINI_API_KEY`** with your key as the value, and switch on **Notebook access**.
 4. Run the first code cell straight away (it installs the libraries while the presenter talks), then work through the notebook from the top.
 
