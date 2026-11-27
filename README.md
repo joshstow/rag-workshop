@@ -131,6 +131,7 @@ requirements-dev.txt      extra tools for maintainers
 sample_notes/             the sample notes folder (Markdown, text and a 4-page PDF)
 scripts/
   make_sample_pdf.py      regenerates sample_notes/week4_bias_variance.pdf
+  check_notebook.py       runs the whole notebook to check nothing is broken
 ```
 
 ## For maintainers
@@ -138,6 +139,10 @@ scripts/
 ```bash
 pip install -r requirements-dev.txt        # or: uv pip install -r requirements-dev.txt
 python scripts/make_sample_pdf.py          # rebuild the sample PDF (output is byte-identical)
+python scripts/check_notebook.py           # run every cell and every solution, with a mocked LLM
+python scripts/check_notebook.py --live    # the same with real API calls (needs a key; uses free quota)
 ```
+
+`check_notebook.py` runs in a temporary folder, so it never leaves files in the repo. It exits with an error and names the failing cell if anything breaks.
 
 Before each session: replace `<your-username>` (see the top of this file), open the notebook from the badge on Colab, and run it top to bottom with a real key.
