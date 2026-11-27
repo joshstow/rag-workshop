@@ -18,7 +18,7 @@ Everything runs on free tools: no credit card, no paid API.
 | 6. Generation | A prompt that answers only from your notes with `[file, p.N]` citations, plus `explain()`, `quiz_me()` and `summarise()` |
 | 7. Wrap-up | Limits, ideas for extensions, and measuring how good your search is |
 
-Each section has a **✏️ Your turn** exercise with a hidden solution, so you can catch up if you fall behind.
+Follow the **🚀** cells first: they're the path to a working assistant, about 60 minutes of hands-on work. **✏️ Your turn** cells are quick exercises with hidden solutions, so you can catch up if you fall behind; **⭐ Go further** cells are extras for fast finishers or for later.
 
 ## Quick start on Google Colab (recommended)
 
