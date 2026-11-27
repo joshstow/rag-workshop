@@ -1,0 +1,74 @@
+INTRODUCTION TO MACHINE LEARNING: WEEK 5
+Gradient descent and how models learn
+(Sample lecture notes written for the "Chat With Your Lecture Notes" workshop.)
+
+5.1 LEARNING AS OPTIMISATION
+
+Most machine learning models have parameters (often called weights) that we need to choose. We measure how bad a particular choice of weights is with a loss function, for example the mean squared error between the model's predictions and the true values.
+
+Training a model therefore means solving an optimisation problem: find the weights that make the loss as small as possible. For a few simple models, such as linear regression, there is a formula that gives the answer directly. For most interesting models, including neural networks, there is no such formula, so we search for good weights step by step. The most important method for doing this is gradient descent.
+
+5.2 THE IDEA: WALKING DOWNHILL IN FOG
+
+Imagine you are standing on a hillside in thick fog and want to reach the bottom of the valley. You cannot see the valley, but you can feel which way the ground slopes under your feet. A sensible strategy is to take a small step in the steepest downhill direction, then check the slope again, and repeat.
+
+Gradient descent does exactly this. The "landscape" is the loss function, plotted against the weights. The gradient is a vector of partial derivatives that points in the direction in which the loss increases fastest. So we step in the opposite direction.
+
+5.3 THE UPDATE RULE
+
+At each step, every weight is updated using:
+
+    w_new = w_old - learning_rate * gradient_of_loss_with_respect_to_w
+
+The learning rate (often written as the Greek letter eta) controls the size of each step. The algorithm is:
+
+    1. Start with some initial weights (often small random numbers).
+    2. Compute the loss and its gradient.
+    3. Update the weights using the rule above.
+    4. Repeat until the loss stops decreasing, or for a fixed number of steps.
+
+One full pass through the training data is called an epoch.
+
+5.4 CHOOSING THE LEARNING RATE
+
+The learning rate is one of the most important hyperparameters.
+
+- Too small: progress is painfully slow. The model may need a huge number of steps to get anywhere near the minimum.
+- Too large: the steps overshoot the bottom of the valley. The loss can bounce around, or even grow larger and larger (divergence).
+- About right: the loss falls quickly at first and then settles down.
+
+A practical approach is to try values spaced by factors of ten (for example 0.1, 0.01, 0.001) and plot the training loss for each. Many modern methods also use a learning rate schedule, starting with a larger rate and reducing it as training goes on.
+
+5.5 BATCH, STOCHASTIC AND MINI-BATCH GRADIENT DESCENT
+
+The variants differ in how much data is used to compute each gradient.
+
+Batch gradient descent uses the whole training set for every step. The gradient is accurate, but each step is expensive when the data set is large.
+
+Stochastic gradient descent (SGD) uses a single randomly chosen example per step. Each step is very cheap but noisy, so the path towards the minimum zig-zags. Surprisingly, this noise can be helpful: it can shake the model out of shallow local minima.
+
+Mini-batch gradient descent is the compromise used almost everywhere in practice. Each step uses a small random batch of examples, typically 32 to 512. It is efficient on modern hardware (GPUs process batches in parallel) and less noisy than pure SGD. In everyday speech, people often say "SGD" when they really mean mini-batch gradient descent.
+
+5.6 PROBLEMS AND IMPROVEMENTS
+
+Local minima and saddle points: for non-convex loss functions (such as those of neural networks), gradient descent may settle in a point that is not the global minimum. In high dimensions, flat saddle points are a bigger nuisance than true local minima, because the gradient there is close to zero and progress stalls.
+
+Feature scaling: if one input feature ranges from 0 to 1 and another from 0 to 10,000, the loss surface becomes a long, narrow valley and gradient descent zig-zags across it. Standardising features (subtracting the mean and dividing by the standard deviation) makes the valley rounder and training much faster.
+
+Momentum: keeps a running average of past gradients and moves in that direction, like a ball rolling downhill that builds up speed. It smooths out zig-zags and helps cross flat regions.
+
+Adaptive methods: optimisers such as Adam adjust the effective learning rate for each weight individually, based on the history of its gradients. Adam is a popular default for neural networks because it usually works well with little tuning.
+
+5.7 CONNECTION TO EARLIER WEEKS
+
+Gradient descent minimises the training loss, but remember from Week 3 that a very low training loss is not the goal in itself. If we keep running gradient descent for too long on a flexible model, we may overfit. Early stopping, where we monitor the validation loss and stop when it begins to rise, links the optimisation in this week to the generalisation ideas of Week 3 and the bias-variance trade-off of Week 4.
+
+5.8 SUMMARY
+
+- Training a model means minimising a loss function over its weights.
+- Gradient descent repeatedly steps opposite the gradient: w = w - eta * gradient.
+- The learning rate must be neither too small (slow) nor too large (divergence).
+- Mini-batch gradient descent is the standard practical choice.
+- Feature scaling, momentum and adaptive optimisers such as Adam make training faster and more reliable.
+
+Exam tip: be able to write down the update rule, explain the effect of the learning rate with a sketch of loss against iterations, and compare batch, stochastic and mini-batch gradient descent.
