@@ -2,7 +2,7 @@
 
 A 90-minute, hands-on workshop for university students. The slides explain how **retrieval-augmented generation (RAG)** works (tokens, embeddings, cosine similarity, vector search and grounded generation); in the notebook you build it yourself, one pipeline stage at a time, into a **study assistant over your own module notes** that answers questions, quizzes you and cites the page each answer came from.
 
-No coding experience needed: every build step is a fill-in-the-blanks cell with a word bank, a ✅ check and a solution, and optional 🔵 challenges are there for people who can already code.
+No coding experience needed: every build step is a fill-in-the-blanks cell with a guiding question, layered hints, a ✅ check and a solution, and optional 🔵 challenges are there for people who can already code.
 
 Everything runs on free tools: no credit card, no paid API.
 
@@ -27,7 +27,7 @@ Everything runs on free tools: no credit card, no paid API.
 | ⭐ 12. Explore | Extras by stage: tokens, vectors as arrows, guess the score, a map of your notes, chunk sizes, hit rate, ChromaDB and more |
 | 13. Wrap-up | What you built, limits, ideas for extensions, glossary |
 
-Follow the **🚀** cells first: they're the path to a working `ask()` over your notes. In **🟢** build cells you replace each `___` with one word from the word bank; the **✅** check under it tells you if it works and, if not, loads a working version so you can carry on. **🔵** challenges (a harder version of each task) and **⭐** extras are for fast finishers or for later.
+Follow the **🚀** cells first: they're the path to a working `ask()` over your notes. In **🟢** build cells you replace each `___`: the comment above it asks a question that leads to the answer, with hints below if you need them; the **✅** check under it tells you if it works and, if not, loads a working version so you can carry on. **🔵** challenges (a harder version of each task) and **⭐** extras are for fast finishers or for later.
 
 ## Quick start on Google Colab (recommended)
 
