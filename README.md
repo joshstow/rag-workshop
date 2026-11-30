@@ -137,11 +137,13 @@ scripts/
 ```bash
 pip install -r requirements-dev.txt        # or: uv pip install -r requirements-dev.txt
 python scripts/make_sample_pdf.py          # rebuild the sample PDF (output is byte-identical)
-python scripts/check_notebook.py           # run every cell and every solution, with a mocked LLM
-python scripts/check_notebook.py --live    # the same with real API calls (needs a key; uses free quota)
-python scripts/check_notebook.py --rocket  # only the 🚀 path, then check ask() answers with citations
+python scripts/check_notebook.py                   # every exercise filled with its solution; all ✅ checks must pass
+python scripts/check_notebook.py --mode untouched  # every exercise left blank; must still run and ask() must work
+python scripts/check_notebook.py --mode rocket     # only the 🚀 path, then check ask() answers with citations
+python scripts/check_notebook.py --all             # all three modes (run this before a session or a commit)
+python scripts/check_notebook.py --live            # real API calls (needs a key; uses free quota)
 ```
 
-`check_notebook.py` runs in a temporary folder, so it never leaves files in the repo. It exits with an error and names the failing cell if anything breaks.
+The LLM is mocked unless you pass `--live`. `check_notebook.py` runs in a temporary folder, so it never leaves files in the repo. It exits with an error and names the failing cell if anything breaks.
 
 Before each session: open the notebook from the badge on Colab and run it top to bottom with a real key.
