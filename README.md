@@ -12,21 +12,22 @@ Everything runs on free tools: no credit card, no paid API.
 
 | Section | What you do |
 |---|---|
-| 0. Start here | Save a copy, learn the markers, install the libraries |
-| 1. Notebook and Python in 5 minutes | Cells, comments, variables, functions and errors; write `MY_QUESTION`, your question for the workshop |
-| 2. Setup | Choose a provider (Gemini or Groq), load your API key, then ask the LLM about your notes *without* RAG and watch it guess |
-| 3. Embed | Turn text into vectors; fill in `similarity()` (cosine similarity as a dot product) |
-| 4. Load | Read PDFs (page by page), text, Markdown and Notion exports, or upload your own notes; count the records |
-| 5. Chunk | Fill in the step in `chunk_text()` and see the overlap on a toy sentence |
-| 6. Store | Embed every chunk into the index, `chunk_vecs` |
-| 7. Retrieve | Fill in `search()`, line for line as on the slide; see the scores when your notes don't cover a question |
-| 8. Augment | Write the LLM's rules in plain English, fill in `build_prompt()` and see exactly what the LLM sees |
-| 9. Generate | Assemble `ask()` from `search`, `build_prompt` and `generate`, then ask your question, with `[file, p.N]` citations |
-| 10. Revise with it | `explain()`, `quiz_me()` and `summarise()` on your own topics |
-| ⭐ 11. Explore | Extras by stage: tokens, vectors as arrows, guess the score, a map of your notes, chunk sizes, hit rate, ChromaDB and more |
-| 12. Wrap-up | What you built, limits, ideas for extensions, glossary |
+| Run this first | Save a copy, learn the markers, install the libraries |
+| 1. Why RAG? | Why not just upload your notes to a chatbot? Chatbot vs upload-everything vs RAG, and the two phases you'll build |
+| 2. Notebook and Python: the basics | Cells, comments, variables, functions and errors; write `MY_QUESTION`, your question for the workshop |
+| 3. Setup | Choose a provider (Gemini or Groq), get and load your API key, then ask the LLM about your notes *without* RAG and watch it guess |
+| 4. Embed | Turn text into vectors; fill in `similarity()` (cosine similarity as a dot product) |
+| 5. Load | Read PDFs (page by page), text, Markdown and Notion exports, or upload your own notes; count the records |
+| 6. Chunk | Fill in the step in `chunk_text()` and see the overlap on a toy sentence |
+| 7. Store | Embed every chunk into the index, `chunk_vecs` |
+| 8. Retrieve | Fill in `search()`; see the scores when your notes don't cover a question |
+| 9. Augment | Write the LLM's rules in plain English, fill in `build_prompt()` and see exactly what the LLM sees |
+| 10. Generate | Assemble `ask()` from `search`, `build_prompt` and `generate`, then ask your question, with `[file, p.N]` citations; ⭐ count how much smaller the RAG prompt is than pasting everything |
+| 11. Revise with it | `explain()`, `quiz_me()` and `summarise()` on your own topics |
+| ⭐ 12. Explore | Extras by stage: tokens, vectors as arrows, guess the score, a map of your notes, chunk sizes, hit rate, ChromaDB and more |
+| 13. Wrap-up | What you built, limits, ideas for extensions, glossary |
 
-Follow the **🚀** cells first: they're the path to a working `ask()` over your notes, about 55 minutes of hands-on work alongside the slides. In **🟢** build cells you replace each `___` with one word from the word bank; the **✅** check under it tells you if it works and, if not, loads a working version so you can carry on. **🔵** challenges (write the same function from scratch) and **⭐** extras are for fast finishers or for later.
+Follow the **🚀** cells first: they're the path to a working `ask()` over your notes. In **🟢** build cells you replace each `___` with one word from the word bank; the **✅** check under it tells you if it works and, if not, loads a working version so you can carry on. **🔵** challenges (write the same function from scratch) and **⭐** extras are for fast finishers or for later.
 
 ## Quick start on Google Colab (recommended)
 
@@ -104,7 +105,7 @@ Free tiers have rate limits. If you see a "rate limit (429)" message, wait a min
 
 Supported formats: **PDF** (keeps page numbers), **`.txt`**, **`.md`** and **Notion exports** (a `.zip`, or an unzipped folder of `.md` files).
 
-- **On Colab:** in section 4a, tick the **UPLOAD** box in the "Load your own notes" cell, run it and pick your files.
+- **On Colab:** in section 5a, tick the **UPLOAD** box in the "Load your own notes" cell, run it and pick your files.
 - **Locally:** put your files in a folder called `my_notes/` next to the notebook (it's in `.gitignore`, so your notes won't be committed).
 
 ### Exporting from Notion
