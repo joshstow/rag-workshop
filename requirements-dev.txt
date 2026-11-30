@@ -1,9 +1,0 @@
-# Maintainer tools (not needed by students).
--r requirements.txt
-
-# Regenerating sample_notes/*.pdf
-fpdf2~=2.9
-
-# Executing the notebook top-to-bottom as a test
-nbclient~=0.11
-ipykernel~=7.4

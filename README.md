@@ -40,7 +40,7 @@ The free CPU runtime is enough; you don't need a GPU.
 
 ## Running locally
 
-You'll need Python 3.13 (the version Colab uses; it's what the notebook is tested on). Either route works.
+You'll need Python 3.13, the version Colab uses. Either route works.
 
 ### With pip
 
@@ -128,31 +128,3 @@ No notes with you? The **sample notes folder** (`sample_notes/`) has three short
 - Loading, chunking, embedding and search all happen **on your own machine** (or your Colab session).
 - To answer a question, the **top few chunks of your notes and your question are sent to the LLM provider**.
 - On the **free Gemini tier, Google may use what you send to improve its products** (see the [Gemini API terms](https://ai.google.dev/gemini-api/terms)). **Don't upload personal, confidential or sensitive material**, and check your university's rules before uploading course materials or using AI for assessed work.
-
-## Repository layout
-
-```
-workshop.ipynb            the workshop notebook
-requirements.txt          libraries for running locally
-requirements-dev.txt      extra tools for maintainers
-sample_notes/             the sample notes folder (Markdown, text and a 4-page PDF)
-scripts/
-  make_sample_pdf.py      regenerates sample_notes/week4_bias_variance.pdf
-  check_notebook.py       runs the whole notebook to check nothing is broken
-```
-
-## For maintainers
-
-```bash
-pip install -r requirements-dev.txt        # or: uv pip install -r requirements-dev.txt
-python scripts/make_sample_pdf.py          # rebuild the sample PDF (output is byte-identical)
-python scripts/check_notebook.py                   # every exercise filled with its solution; all ✅ checks must pass
-python scripts/check_notebook.py --mode untouched  # every exercise left blank; must still run and ask() must work
-python scripts/check_notebook.py --mode rocket     # only the 🚀 path, then check ask() answers with citations
-python scripts/check_notebook.py --all             # all three modes (run this before a session or a commit)
-python scripts/check_notebook.py --live            # real API calls (needs a key; uses free quota)
-```
-
-The LLM is mocked unless you pass `--live`. `check_notebook.py` runs in a temporary folder, so it never leaves files in the repo. It exits with an error and names the failing cell if anything breaks.
-
-Before each session: open the notebook from the badge on Colab and run it top to bottom with a real key.
