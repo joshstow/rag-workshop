@@ -1,6 +1,8 @@
 # Chat With Your Lecture Notes: a RAG workshop
 
-A 90-minute, hands-on workshop for university students. You'll learn how **retrieval-augmented generation (RAG)** works (tokens, embeddings, cosine similarity, vector search and grounded generation) and build a **study assistant over your own module notes** that answers questions, quizzes you and cites the page each answer came from.
+A 90-minute, hands-on workshop for university students. The slides explain how **retrieval-augmented generation (RAG)** works (tokens, embeddings, cosine similarity, vector search and grounded generation); in the notebook you build it yourself, one pipeline stage at a time, into a **study assistant over your own module notes** that answers questions, quizzes you and cites the page each answer came from.
+
+No coding experience needed: every build step is a fill-in-the-blanks cell with a word bank, a ✅ check and a solution, and optional 🔵 challenges are there for people who can already code.
 
 Everything runs on free tools: no credit card, no paid API.
 
@@ -10,22 +12,28 @@ Everything runs on free tools: no credit card, no paid API.
 
 | Section | What you do |
 |---|---|
-| 1. Why RAG? | See why chatbots struggle with *your* course, and how RAG (Retrieve, Augment, Generate) fixes it |
-| 2. Setup | Choose a provider (Gemini or Groq), load your API key, send a first prompt |
-| 3. Fundamentals | Tokens, vectors, relationships (a 2D map of meaning), embeddings, cosine similarity |
-| 4. Load & chunk your notes | Read PDFs (with page numbers), text, Markdown and Notion exports; split them into chunks |
-| 5. Retrieve | Build a search index with NumPy and find the chunks that match a question; optionally the same in ChromaDB |
-| 6. Augment + Generate | Paste the chunks into a prompt that answers only from your notes with `[file, p.N]` citations, plus `explain()`, `quiz_me()` and `summarise()` |
-| 7. Wrap-up | Limits, ideas for extensions, and measuring how good your search is |
+| 0. Start here | Save a copy, learn the markers, install the libraries |
+| 1. Notebook and Python in 5 minutes | Cells, comments, variables, functions and errors; write `MY_QUESTION`, your question for the workshop |
+| 2. Setup | Choose a provider (Gemini or Groq), load your API key, then ask the LLM about your notes *without* RAG and watch it guess |
+| 3. Embed | Turn text into vectors; fill in `similarity()` (cosine similarity as a dot product) |
+| 4. Load | Read PDFs (page by page), text, Markdown and Notion exports, or upload your own notes; count the records |
+| 5. Chunk | Fill in the step in `chunk_text()` and see the overlap on a toy sentence |
+| 6. Store | Embed every chunk into the index, `chunk_vecs` |
+| 7. Retrieve | Fill in `search()`, line for line as on the slide; see the scores when your notes don't cover a question |
+| 8. Augment | Write the LLM's rules in plain English, fill in `build_prompt()` and see exactly what the LLM sees |
+| 9. Generate | Assemble `ask()` from `search`, `build_prompt` and `generate`, then ask your question, with `[file, p.N]` citations |
+| 10. Revise with it | `explain()`, `quiz_me()` and `summarise()` on your own topics |
+| ⭐ 11. Explore | Extras by stage: tokens, vectors as arrows, guess the score, a map of your notes, chunk sizes, hit rate, ChromaDB and more |
+| 12. Wrap-up | What you built, limits, ideas for extensions, glossary |
 
-Follow the **🚀** cells first: they're the path to a working assistant, about 60 minutes of hands-on work. **✏️ Your turn** cells are quick exercises with hidden solutions, so you can catch up if you fall behind; **⭐ Go further** cells are extras for fast finishers or for later.
+Follow the **🚀** cells first: they're the path to a working `ask()` over your notes, about 55 minutes of hands-on work alongside the slides. In **🟢** build cells you replace each `___` with one word from the word bank; the **✅** check under it tells you if it works and, if not, loads a working version so you can carry on. **🔵** challenges (write the same function from scratch) and **⭐** extras are for fast finishers or for later.
 
 ## Quick start on Google Colab (recommended)
 
 1. Get a free Gemini API key (see [Getting API keys](#getting-api-keys)).
 2. Click the **Open in Colab** badge above, then **File → Save a copy in Drive** (otherwise your changes aren't kept).
 3. In Colab, click the **key icon** (Secrets) in the left sidebar, add a secret named exactly **`GEMINI_API_KEY`** with your key as the value, and switch on **Notebook access**.
-4. Run the first code cell straight away (it installs the libraries while the presenter talks), then work through the notebook from the top.
+4. Run the first two code cells straight away (they install the libraries and load the workshop helpers while the presenter talks), then work through the notebook from the top.
 
 The free CPU runtime is enough; you don't need a GPU.
 
@@ -96,7 +104,7 @@ Free tiers have rate limits. If you see a "rate limit (429)" message, wait a min
 
 Supported formats: **PDF** (keeps page numbers), **`.txt`**, **`.md`** and **Notion exports** (a `.zip`, or an unzipped folder of `.md` files).
 
-- **On Colab:** in section 4, set `UPLOAD = True` in the "load your own notes" cell and pick your files.
+- **On Colab:** in section 4a, tick the **UPLOAD** box in the "Load your own notes" cell, run it and pick your files.
 - **Locally:** put your files in a folder called `my_notes/` next to the notebook (it's in `.gitignore`, so your notes won't be committed).
 
 ### Exporting from Notion
