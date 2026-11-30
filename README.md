@@ -27,7 +27,7 @@ Everything runs on free tools: no credit card, no paid API.
 | ⭐ 12. Explore | Extras by stage: tokens, vectors as arrows, guess the score, a map of your notes, chunk sizes, hit rate, ChromaDB and more |
 | 13. Wrap-up | What you built, limits, ideas for extensions, glossary |
 
-Follow the **🚀** cells first: they're the path to a working `ask()` over your notes. In **🟢** build cells you replace each `___` with one word from the word bank; the **✅** check under it tells you if it works and, if not, loads a working version so you can carry on. **🔵** challenges (write the same function from scratch) and **⭐** extras are for fast finishers or for later.
+Follow the **🚀** cells first: they're the path to a working `ask()` over your notes. In **🟢** build cells you replace each `___` with one word from the word bank; the **✅** check under it tells you if it works and, if not, loads a working version so you can carry on. **🔵** challenges (a harder version of each task) and **⭐** extras are for fast finishers or for later.
 
 ## Quick start on Google Colab (recommended)
 
